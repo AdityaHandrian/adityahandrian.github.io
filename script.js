@@ -181,6 +181,18 @@ const SCREENSHOTS = {
             'assets/research/attribute-trends.jpg'
         ]
     },
+    'project-manasik': {
+        titleEn: 'Paham Manasik, Tawaf and sa’i simulation',
+        titleId: 'Paham Manasik, Simulasi tawaf dan sa’i',
+        descEn: 'Screenshots from development build 0.1.0 (in Indonesian).',
+        descId: 'Tangkapan layar dari build pengembangan 0.1.0.',
+        images: [
+            'assets/Project/Paham Manasik/tawaf.jpg',
+            'assets/Project/Paham Manasik/sai.jpg',
+            'assets/Project/Paham Manasik/menu.jpg',
+            'assets/Project/Paham Manasik/skenario.jpg'
+        ]
+    },
     'project-rbsm': {
         titleEn: 'Chain Transfer RBSM',
         titleId: 'Chain Transfer RBSM',

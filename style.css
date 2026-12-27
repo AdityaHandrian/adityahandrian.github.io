@@ -827,6 +827,26 @@ button:disabled {
     object-fit: cover;
 }
 
+.project--manasik .project-text {
+    grid-column: 1 / span 5;
+}
+
+.project-shots--game {
+    grid-column: 7 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+}
+
+.project-shots--game .shot:first-child {
+    grid-column: 1 / -1;
+}
+
+.project-shots--game .shot img {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
 .project--rbsm {
     align-items: start;
 }
@@ -1466,6 +1486,8 @@ button:disabled {
     .thesis-text,
     .project--pelita .project-text,
     .project-shots--phone,
+    .project--manasik .project-text,
+    .project-shots--game,
     .project--rbsm .project-text,
     .results,
     .skill-rows,
