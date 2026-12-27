@@ -22,27 +22,23 @@
 
     <title>Aditya Handrian</title>
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
     <link rel="canonical" href="https://adityahandrian.github.io/">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <script>
-        // Apply saved theme before paint to avoid a flash
-        try {
-            var t = localStorage.getItem('theme');
-            if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
-        } catch (e) {}
-    </script>
-    <link rel="stylesheet" href="style.css?v=7.1">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>document.documentElement.classList.add('js');</script>
+    <meta name="theme-color" content="#181818">
+    <link rel="stylesheet" href="style.css?v=8.0">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header" id="siteHeader">
         <div class="container header-inner">
-            <a href="#top" class="wordmark" aria-label="Aditya Handrian, back to top">Aditya Handrian</a>
-            <nav class="site-nav" aria-label="Sections">
+            <a href="#top" class="wordmark" aria-label="Aditya Handrian, back to top"><svg class="mark" viewBox="5 12 52 40" width="42" height="32" aria-hidden="true"><path class="mark-letters" d="M26 12h9v16h13V12h9v40h-9V36H35v16h-9V29L15 52H5z"/><path class="mark-bar" d="M20.8 37H26v8h-9.1z"/></svg><span class="wordmark-text">Aditya Handrian</span></a>
+            <nav class="site-nav" id="siteNav" aria-label="Sections">
                 <a href="#about" data-lang-en="About" data-lang-id="Tentang">About</a>
                 <a href="#experience" data-lang-en="Experience" data-lang-id="Pengalaman">Experience</a>
                 <a href="#research" data-lang-en="Research" data-lang-id="Riset">Research</a>
@@ -67,9 +63,7 @@
                         <a href="mailto:?subject=Muhammad%20Aditya%20Handrian%20%E2%80%94%20portfolio&amp;body=https%3A%2F%2Fadityahandrian.github.io%2F">Email</a>
                     </div>
                 </div>
-                <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle dark mode">
-                    <span class="theme-btn__dot" aria-hidden="true"></span>
-                </button>
+                <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav" data-lang-en="Menu" data-lang-id="Menu">Menu</button>
             </div>
         </div>
     </header>
@@ -78,35 +72,34 @@
 
         <!-- HERO -->
         <section class="hero" id="top">
-            <div class="container stage">
-                <div class="stage-text">
+            <figure class="hero-photo">
+                <img src="assets/gallery/SOCARE/DSCF9121.JPG" alt="Muhammad Aditya Handrian speaking into a microphone at a SoCare event" width="1200" height="800" fetchpriority="high">
+            </figure>
+            <div class="container hero-text">
                     <h1 class="name">Muhammad Aditya Handrian</h1>
                     <p class="stage-lead" data-lang-en="Informatics student at ITS, turning business needs into working software." data-lang-id="Mahasiswa Informatika ITS, menerjemahkan kebutuhan bisnis menjadi perangkat lunak yang berjalan.">Informatics student at ITS, turning business needs into working software.</p>
                     <p class="stage-actions">
                         <a class="btn btn--primary js-resume-view" href="assets/resume.pdf" target="_blank" data-lang-en="View CV" data-lang-id="Lihat CV">View CV</a>
                         <a class="btn" href="mailto:adityahandriann@gmail.com" data-lang-en="Email me" data-lang-id="Kirim email">Email me</a>
                     </p>
-                </div>
-                <div class="record">
-                    <figure class="portrait">
-                        <img src="assets/profile-cutout.webp" alt="Portrait of Muhammad Aditya Handrian" width="760" height="950" fetchpriority="high">
-                    </figure>
+            </div>
+        </section>
+
+        <div class="container facts-band">
                     <dl class="facts">
-                        <div><dt data-lang-en="Now" data-lang-id="Sekarang">Now</dt><dd data-lang-en="Business Analyst Intern, DOT Indonesia" data-lang-id="Magang Business Analyst, DOT Indonesia">Business Analyst Intern, DOT Indonesia</dd></div>
+                        <div><dt data-lang-en="Most recent role" data-lang-id="Peran terakhir">Most recent role</dt><dd data-lang-en="Business Analyst / System Analyst Intern, DOT Indonesia" data-lang-id="Magang Business Analyst / System Analyst, DOT Indonesia">Business Analyst / System Analyst Intern, DOT Indonesia</dd></div>
                         <div><dt data-lang-en="Studying" data-lang-id="Studi">Studying</dt><dd data-lang-en="B.S. Informatics Engineering, ITS, since 2023" data-lang-id="S1 Teknik Informatika, ITS, sejak 2023">B.S. Informatics Engineering, ITS, since 2023</dd></div>
                         <div><dt data-lang-en="Researching" data-lang-id="Riset">Researching</dt><dd data-lang-en="Fashion trends from runway images with vision-language models (thesis)" data-lang-id="Tren fesyen dari gambar runway dengan vision-language models (TA)">Fashion trends from runway images with vision-language models (thesis)</dd></div>
                         <div><dt data-lang-en="Open to" data-lang-id="Terbuka untuk">Open to</dt><dd data-lang-en="Internship &amp; part-time roles" data-lang-id="Magang &amp; peran paruh waktu">Internship &amp; part-time roles</dd></div>
                     </dl>
-                </div>
-            </div>
-        </section>
+        </div>
 
         <!-- ABOUT -->
         <section class="section section--about" id="about">
             <div class="container about-grid">
                 <h2 data-lang-en="hello, i’m aditya." data-lang-id="halo, saya aditya.">hello, i’m aditya.</h2>
                 <div class="about-body">
-                    <p class="statement" data-lang-en="I turn business needs into requirements at DOT Indonesia, and I build software on the side, most recently &lt;em&gt;Pelita&lt;/em&gt;, a mobile assistant for visually impaired people that runs object detection entirely on the phone." data-lang-id="Saya menerjemahkan kebutuhan bisnis menjadi requirement di DOT Indonesia, dan membangun perangkat lunak di sela-selanya, terbaru &lt;em&gt;Pelita&lt;/em&gt;, asisten mobile untuk penyandang tunanetra yang menjalankan deteksi objek sepenuhnya di ponsel.">I turn business needs into requirements at DOT Indonesia, and I build software on the side, most recently <em>Pelita</em>, a mobile assistant for visually impaired people that runs object detection entirely on the phone.</p>
+                    <p class="statement" data-lang-en="I turned business needs into requirements as an intern at DOT Indonesia, and I build software on the side, most recently &lt;em&gt;Pelita&lt;/em&gt;, a mobile assistant for visually impaired people that runs object detection entirely on the phone." data-lang-id="Saya menerjemahkan kebutuhan bisnis menjadi requirement saat magang di DOT Indonesia, dan membangun perangkat lunak di sela-selanya, terbaru &lt;em&gt;Pelita&lt;/em&gt;, asisten mobile untuk penyandang tunanetra yang menjalankan deteksi objek sepenuhnya di ponsel.">I turned business needs into requirements as an intern at DOT Indonesia, and I build software on the side, most recently <em>Pelita</em>, a mobile assistant for visually impaired people that runs object detection entirely on the phone.</p>
                     <p class="intro-links">
                         <a href="mailto:adityahandriann@gmail.com">Email</a>
                         <a href="https://www.linkedin.com/in/adityahandrian/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -114,11 +107,14 @@
                         <a href="assets/resume.pdf" target="_blank" class="js-resume-view" data-lang-en="Resume (PDF)" data-lang-id="CV (PDF)">Resume (PDF)</a>
                     </p>
                 </div>
+                <figure class="portrait">
+                        <img src="assets/profile-cutout.webp" alt="Portrait of Muhammad Aditya Handrian" width="760" height="950" loading="lazy">
+                    </figure>
             </div>
         </section>
 
         <!-- EXPERIENCE -->
-        <section class="section section--experience" id="experience">
+        <section class="section section--experience band-light" id="experience">
             <div class="container">
                 <header class="section-head">
                     <h2 data-lang-en="where i’ve worked." data-lang-id="tempat saya berkontribusi.">where i’ve worked.</h2>
@@ -137,14 +133,14 @@
                         <tr class="group"><th colspan="4" scope="colgroup" data-lang-en="Work" data-lang-id="Kerja">Work</th></tr>
                         <tr class="entry">
                             <td class="when" data-lang-en="Feb 2026" data-lang-id="Feb 2026">Feb 2026</td>
-                            <td class="when" data-lang-en="now" data-lang-id="sekarang">now</td>
-                            <td class="role"><span data-lang-en="Business Analyst Intern" data-lang-id="Magang Business Analyst">Business Analyst Intern</span> <span class="org">DOT Indonesia</span></td>
-                            <td class="notes" data-lang-en="Gathering and documenting business requirements with stakeholders, and analysing workflows with cross-functional teams." data-lang-id="Mengumpulkan dan mendokumentasikan kebutuhan bisnis bersama stakeholder, serta menganalisis alur kerja bersama tim lintas fungsi.">Gathering and documenting business requirements with stakeholders, and analysing workflows with cross-functional teams.</td>
+                            <td class="when" data-lang-en="Jul 2026" data-lang-id="Jul 2026">Jul 2026</td>
+                            <td class="role"><span data-lang-en="Business Analyst / System Analyst Intern" data-lang-id="Magang Business Analyst / System Analyst">Business Analyst / System Analyst Intern</span> <span class="org">DOT Indonesia</span></td>
+                            <td class="notes" data-lang-en="Analyst in a seven-person Agile team building a canvas-based web design editor for an advertising agency client. Wrote the Business Requirements Document (7 business needs, 23 prioritised requirements), approved by the industry mentor, and the functional specification used by frontend, backend and QA." data-lang-id="Analis dalam tim Agile beranggotakan tujuh orang yang membangun web editor desain berbasis kanvas untuk klien agensi periklanan. Menyusun Business Requirements Document (7 kebutuhan bisnis, 23 requirement berprioritas) yang disetujui mentor industri, serta spesifikasi fungsional yang dipakai tim frontend, backend, dan QA.">Analyst in a seven-person Agile team building a canvas-based web design editor for an advertising agency client. Wrote the Business Requirements Document (7 business needs, 23 prioritised requirements), approved by the industry mentor, and the functional specification used by frontend, backend and QA.</td>
                         </tr>
                         <tr class="entry">
                             <td class="when" data-lang-en="Jul 2025" data-lang-id="Jul 2025">Jul 2025</td>
                             <td class="when" data-lang-en="Dec 2025" data-lang-id="Des 2025">Dec 2025</td>
-                            <td class="role"><span data-lang-en="Event Staff" data-lang-id="Staf Acara">Event Staff</span> <span class="org" data-lang-en="PM-BEM Berdampak 2025, Ministry of Education &amp; Culture" data-lang-id="PM-BEM Berdampak 2025, Kemendikbud">PM-BEM Berdampak 2025, Ministry of Education &amp; Culture</span></td>
+                            <td class="role"><span data-lang-en="Event Staff" data-lang-id="Staf Acara">Event Staff</span> <span class="org" data-lang-en="PM-BEM Berdampak 2025, BEM ITS with the Ministry of Higher Education, Science and Technology" data-lang-id="PM-BEM Berdampak 2025, BEM ITS bersama Kemdiktisaintek">PM-BEM Berdampak 2025, BEM ITS with the Ministry of Higher Education, Science and Technology</span></td>
                             <td class="notes" data-lang-en="Event coordination for a national education programme that reached communities across East Java." data-lang-id="Koordinasi acara untuk program pendidikan nasional yang menjangkau masyarakat di seluruh Jawa Timur.">Event coordination for a national education programme that reached communities across East Java.</td>
                         </tr>
                     </tbody>
@@ -154,7 +150,7 @@
                             <td class="when">2023</td>
                             <td class="when" data-lang-en="now" data-lang-id="sekarang">now</td>
                             <td class="role"><span data-lang-en="B.S. Informatics Engineering" data-lang-id="S1 Teknik Informatika">B.S. Informatics Engineering</span> <span class="org">Institut Teknologi Sepuluh Nopember</span></td>
-                            <td class="notes" data-lang-en="Software engineering, database design and systems analysis." data-lang-id="Rekayasa perangkat lunak, perancangan basis data, dan analisis sistem.">Software engineering, database design and systems analysis.</td>
+                            <td class="notes" data-lang-en="Software engineering, database design and systems analysis. Expected to finish in September 2027." data-lang-id="Rekayasa perangkat lunak, perancangan basis data, dan analisis sistem. Diperkirakan lulus September 2027.">Software engineering, database design and systems analysis. Expected to finish in September 2027.</td>
                         </tr>
                         <tr class="entry">
                             <td class="when" data-lang-en="Aug 2025" data-lang-id="Agt 2025">Aug 2025</td>
@@ -181,7 +177,7 @@
                             <td class="when">Mar 2025</td>
                             <td class="when">Apr 2026</td>
                             <td class="role"><span data-lang-en="Staff, Social &amp; Community Affairs Ministry" data-lang-id="Staf Kementerian Sosial &amp; Pengabdian Masyarakat">Staff, Social &amp; Community Affairs Ministry</span> <span class="org"><abbr>BEM ITS</abbr></span></td>
-                            <td class="notes" data-lang-en="Project Officer for SOCARE 2025, and Head of Consumption for ITS Mengajar for Indonesia 2025." data-lang-id="Project Officer SOCARE 2025, dan Ketua Divisi Konsumsi ITS Mengajar untuk Indonesia 2025.">Project Officer for SOCARE 2025, and Head of Consumption for ITS Mengajar for Indonesia 2025.</td>
+                            <td class="notes" data-lang-en="Project Officer for SOCARE 2025 (Mar to Jul), leading the whole project cycle. Head of Consumption for ITS Mengajar for Indonesia 2025 (Jun to Aug), feeding volunteers in a remote fishpond village reached only by boat." data-lang-id="Project Officer SOCARE 2025 (Mar hingga Jul), memimpin seluruh siklus proyek. Kepala Divisi Konsumsi ITS Mengajar for Indonesia 2025 (Jun hingga Agt), menyiapkan makanan relawan di desa tambak terpencil yang hanya bisa dicapai dengan perahu.">Project Officer for SOCARE 2025 (Mar to Jul), leading the whole project cycle. Head of Consumption for ITS Mengajar for Indonesia 2025 (Jun to Aug), feeding volunteers in a remote fishpond village reached only by boat.</td>
                         </tr>
                         <tr class="entry">
                             <td class="when">Mar 2025</td>
@@ -199,13 +195,19 @@
                             <td class="when">Mar 2024</td>
                             <td class="when">Nov 2024</td>
                             <td class="role"><span data-lang-en="Public Relations Staff &amp; MC" data-lang-id="Staf Hubungan Masyarakat &amp; MC">Public Relations Staff &amp; MC</span> <span class="org">Schematics ITS</span></td>
-                            <td class="notes"></td>
+                            <td class="notes" data-lang-en="External communication and media partners for a national IT event, and MC for the Bootcamp and Seminar of Technology." data-lang-id="Komunikasi eksternal dan media partner untuk acara IT nasional, serta MC Bootcamp dan Seminar of Technology.">External communication and media partners for a national IT event, and MC for the Bootcamp and Seminar of Technology.</td>
                         </tr>
                         <tr class="entry">
                             <td class="when">Mar 2024</td>
                             <td class="when" data-lang-en="Dec 2024" data-lang-id="Des 2024">Dec 2024</td>
                             <td class="role"><span data-lang-en="Event Staff" data-lang-id="Staf Acara">Event Staff</span> <span class="org"><abbr>BEM FTEIC ITS</abbr> &amp; <abbr>PAMMITS</abbr></span></td>
-                            <td class="notes"></td>
+                            <td class="notes" data-lang-en="Tenant staff at PAMMITS (Mar to May), then event staff for Inclenation 2024 (Jul to Aug) and ELITEXPESRAF 2024 (Sep to Dec)." data-lang-id="Staf tenant PAMMITS (Mar hingga Mei), lalu staf acara Inclenation 2024 (Jul hingga Agt) dan ELITEXPESRAF 2024 (Sep hingga Des).">Tenant staff at PAMMITS (Mar to May), then event staff for Inclenation 2024 (Jul to Aug) and ELITEXPESRAF 2024 (Sep to Dec).</td>
+                        </tr>
+                        <tr class="entry">
+                            <td class="when">Sep 2023</td>
+                            <td class="when">Nov 2023</td>
+                            <td class="role"><span data-lang-en="Event Staff" data-lang-id="Staf Acara">Event Staff</span> <span class="org">Pasar Juang 10 Nopember 45, ITS</span></td>
+                            <td class="notes" data-lang-en="Food festival for the 63rd anniversary of ITS." data-lang-id="Food festival untuk Dies Natalis ke-63 ITS.">Food festival for the 63rd anniversary of ITS.</td>
                         </tr>
                     </tbody>
                 </table>
@@ -223,23 +225,7 @@
                     </div>
                 </header>
 
-                <figure class="sheet thesis-figures">
-                    <button type="button" class="thesis-thumb" data-cursor="view" data-album="research" data-index="0">
-                        <img src="assets/research/style-clusters.jpg" alt="" loading="lazy" width="1587" height="1375">
-                        <span data-lang-en="Style clusters on UMAP (PCA + K-Means, 17 clusters)" data-lang-id="Klaster gaya pada UMAP (PCA + K-Means, 17 klaster)">Style clusters on UMAP (PCA + K-Means, 17 clusters)</span>
-                    </button>
-                    <button type="button" class="thesis-thumb" data-cursor="view" data-album="research" data-index="1">
-                        <img src="assets/research/cluster-trends.jpg" alt="" loading="lazy" width="1400" height="1219">
-                        <span data-lang-en="Cluster popularity per year, 2019 to 2023" data-lang-id="Popularitas klaster per tahun, 2019 hingga 2023">Cluster popularity per year, 2019 to 2023</span>
-                    </button>
-                    <figcaption>
-                        <span data-lang-en="Preliminary results" data-lang-id="Hasil awal">Preliminary results</span>
-                        <button type="button" class="thesis-figures__more" data-album="research" data-index="2" data-lang-en="+2 more charts" data-lang-id="+2 grafik lain">+2 more charts</button>
-                    </figcaption>
-                </figure>
-
-                <div class="thesis-body">
-                    <figure class="thesis-samples">
+                <figure class="thesis-samples">
                         <div class="thesis-samples__row">
                             <button type="button" class="thesis-sample" data-cursor="view" data-album="dataset" data-index="0" data-sample-img="assets/research/sample-spring.jpg" data-sample-brand="Alberta Ferretti" data-sample-season="Spring 2021">
                                 <img src="assets/research/sample-spring.jpg" alt="Alberta Ferretti, Spring 2021, runway look" loading="lazy" width="480" height="720">
@@ -261,9 +247,28 @@
                         <figcaption data-lang-en="Dataset samples from Vogue Runway, one per season." data-lang-id="Contoh dataset dari Vogue Runway, satu per musim.">Dataset samples from Vogue Runway, one per season.</figcaption>
                     </figure>
 
+                    <figure class="sheet thesis-figures">
+                    <button type="button" class="thesis-thumb" data-cursor="view" data-album="research" data-index="0">
+                        <img src="assets/research/style-clusters.jpg" alt="" loading="lazy" width="1587" height="1375">
+                        <span data-lang-en="Style clusters on UMAP (PCA + K-Means, 17 clusters)" data-lang-id="Klaster gaya pada UMAP (PCA + K-Means, 17 klaster)">Style clusters on UMAP (PCA + K-Means, 17 clusters)</span>
+                    </button>
+                    <button type="button" class="thesis-thumb" data-cursor="view" data-album="research" data-index="1">
+                        <img src="assets/research/cluster-trends.jpg" alt="" loading="lazy" width="1400" height="1219">
+                        <span data-lang-en="Cluster popularity per year, 2019 to 2023" data-lang-id="Popularitas klaster per tahun, 2019 hingga 2023">Cluster popularity per year, 2019 to 2023</span>
+                    </button>
+                    <figcaption>
+                        <span data-lang-en="Preliminary results" data-lang-id="Hasil awal">Preliminary results</span>
+                        <button type="button" class="thesis-figures__more" data-album="research" data-index="2" data-lang-en="+2 more charts" data-lang-id="+2 grafik lain">+2 more charts</button>
+                    </figcaption>
+                </figure>
+
+                <div class="thesis-body">
                     <div class="thesis-text">
+                        <p class="lead" data-lang-en="The goal is a list of the clothing styles and attributes that trended from 2019 to 2023, obtained without a large labeled dataset." data-lang-id="Targetnya adalah daftar gaya pakaian dan atribut fesyen yang menjadi tren pada 2019 hingga 2023, diperoleh tanpa dataset berlabel dalam jumlah besar.">The goal is a list of the clothing styles and attributes that trended from 2019 to 2023, obtained without a large labeled dataset.</p>
+                        <details class="fold"><summary><span data-lang-en="About the study" data-lang-id="Tentang penelitian">About the study</span></summary>
+                        <div class="fold-body">
                         <p data-lang-en="Runway images carry rich visual design information, but there are far too many of them to analyze by hand without bias. This research identifies fashion trends automatically: a vision-language model reads design attributes straight from the images without task-specific training, the results are grouped into style clusters, and each attribute and style is tracked across seasons." data-lang-id="Gambar runway menyimpan informasi desain visual yang kaya, tetapi jumlahnya terlalu besar untuk dianalisis manual tanpa bias. Riset ini mengidentifikasi tren fesyen secara otomatis: vision-language model membaca atribut desain langsung dari gambar tanpa pelatihan khusus, hasilnya dikelompokkan menjadi klaster gaya, lalu setiap atribut dan gaya dilacak lintas musim.">Runway images carry rich visual design information, but there are far too many of them to analyze by hand without bias. This research identifies fashion trends automatically: a vision-language model reads design attributes straight from the images without task-specific training, the results are grouped into style clusters, and each attribute and style is tracked across seasons.</p>
-                        <p data-lang-en="The goal is a list of the clothing styles and attributes that trended from 2019 to 2023, obtained without a large labeled dataset." data-lang-id="Targetnya adalah daftar gaya pakaian dan atribut fesyen yang menjadi tren pada 2019 hingga 2023, diperoleh tanpa dataset berlabel dalam jumlah besar.">The goal is a list of the clothing styles and attributes that trended from 2019 to 2023, obtained without a large labeled dataset.</p>
+                        </div></details>
                         <dl class="details">
                             <div><dt data-lang-en="Advisor" data-lang-id="Pembimbing">Advisor</dt><dd>Shintami Chusnul Hidayati, Ph.D.</dd></div>
                             <div><dt data-lang-en="Keywords" data-lang-id="Kata kunci">Keywords</dt><dd data-lang-en="Fashion, clustering, runway, vision-language models, zero-shot" data-lang-id="Fesyen, klasterisasi, runway, vision-language models, zero-shot">Fashion, clustering, runway, vision-language models, zero-shot</dd></div>
@@ -313,12 +318,15 @@
                         <p class="project-sub" data-lang-en="Accessibility superapp" data-lang-id="Superapp aksesibilitas">Accessibility superapp</p>
                         <p class="project-meta"><span>Flutter</span><span data-lang-en="Mobile, Edge AI" data-lang-id="Mobile, Edge AI">Mobile, Edge AI</span></p>
                         <p class="project-tagline" data-lang-en="Voice &amp; haptic guided assistant for the visually impaired." data-lang-id="Asisten panduan suara &amp; haptic untuk tunanetra.">Voice &amp; haptic guided assistant for the visually impaired.</p>
+                        <details class="fold"><summary><span data-lang-en="Details" data-lang-id="Rincian">Details</span></summary>
+                        <div class="fold-body">
                         <p data-lang-en="A tactile GestureShell loop for navigation, real-time object detection with a quantized MobileNet SSD on TensorFlow Lite, text and banknote recognition with Google ML Kit, and fall detection that sends an emergency GPS message." data-lang-id="Navigasi loop taktil GestureShell, deteksi objek real-time dengan Quantized MobileNet SSD di TensorFlow Lite, pengenalan teks dan uang kertas dengan Google ML Kit, serta deteksi jatuh yang mengirim pesan GPS darurat.">A tactile GestureShell loop for navigation, real-time object detection with a quantized MobileNet SSD on TensorFlow Lite, text and banknote recognition with Google ML Kit, and fall detection that sends an emergency GPS message.</p>
                         <dl class="details">
                             <div><dt data-lang-en="Result" data-lang-id="Hasil">Result</dt><dd data-lang-en="Object detection, text and banknote recognition all run on-device (TFLite, ML Kit)" data-lang-id="Deteksi objek, pengenalan teks dan uang kertas berjalan di perangkat (TFLite, ML Kit)">Object detection, text and banknote recognition all run on-device (TFLite, ML Kit)</dd></div>
                             <div><dt data-lang-en="Role" data-lang-id="Peran">Role</dt><dd data-lang-en="Lead Mobile &amp; AI Developer" data-lang-id="Pengembang Mobile &amp; AI Utama">Lead Mobile &amp; AI Developer</dd></div>
                             <div><dt>Stack</dt><dd>Flutter, Dart, TFLite, Google ML Kit, Riverpod, Isar DB</dd></div>
                         </dl>
+                        </div></details>
                         <a class="project-link" href="https://github.com/AdityaHandrian/Pelita" target="_blank" rel="noopener noreferrer" data-lang-en="Source on GitHub" data-lang-id="Kode sumber di GitHub">Source on GitHub</a>
                     </div>
                     <div class="project-shots project-shots--phone">
@@ -334,12 +342,15 @@
                         <p class="project-sub" data-lang-en="Tawaf and sa’i simulation" data-lang-id="Simulasi tawaf dan sa’i">Tawaf and sa’i simulation</p>
                         <p class="project-meta"><span>2026</span><span data-lang-en="3D educational game, Unity" data-lang-id="Game edukasi 3D, Unity">3D educational game, Unity</span><span data-lang-en="In development" data-lang-id="Masih dikembangkan">In development</span></p>
                         <p class="project-tagline" data-lang-en="Practise tawaf and sa’i by walking them, not just reading about them." data-lang-id="Berlatih tawaf dan sa’i dengan menjalaninya, bukan hanya membacanya.">Practise tawaf and sa’i by walking them, not just reading about them.</p>
+                        <div class="project-more"><details class="fold"><summary><span data-lang-en="Details" data-lang-id="Rincian">Details</span></summary>
+                        <div class="fold-body">
                         <p data-lang-en="A first-person simulation for prospective umrah pilgrims. It counts each round from the player’s position and body direction, points out mistakes as they happen, and brings up random situations that call for a decision. There are guided practice, exam and free-roam modes." data-lang-id="Simulasi orang pertama untuk calon jamaah umrah. Permainan menghitung setiap putaran dari posisi dan arah badan pemain, menunjukkan kesalahan saat terjadi, dan memunculkan situasi acak yang menuntut keputusan. Tersedia mode Belajar, Ujian, dan Jelajah.">A first-person simulation for prospective umrah pilgrims. It counts each round from the player’s position and body direction, points out mistakes as they happen, and brings up random situations that call for a decision. There are guided practice, exam and free-roam modes.</p>
+                        </div></details>
                         <dl class="details">
                             <div><dt data-lang-en="Status" data-lang-id="Status">Status</dt><dd data-lang-en="Development build 0.1.0, not released. The religious content has not yet been reviewed by an expert." data-lang-id="Build pengembangan 0.1.0, belum dirilis. Isi fikihnya belum diperiksa ahli.">Development build 0.1.0, not released. The religious content has not yet been reviewed by an expert.</dd></div>
                             <div><dt data-lang-en="Role" data-lang-id="Peran">Role</dt><dd data-lang-en="Solo project" data-lang-id="Proyek perorangan">Solo project</dd></div>
                             <div><dt>Stack</dt><dd>Unity 6, C#, URP</dd></div>
-                        </dl>
+                        </dl></div>
                     </div>
                     <div class="project-shots project-shots--game">
                         <button type="button" class="shot" data-cursor="view" data-album="project-manasik" data-index="0" data-kind="product"><img src="assets/Project/Paham Manasik/tawaf.jpg" alt="Paham Manasik: tawaf beside the Kaaba, with a round counter and a body direction indicator" loading="lazy" width="1600" height="900"></button>
@@ -354,10 +365,13 @@
                         <p class="project-sub" data-lang-en="Transportation problem heuristic" data-lang-id="Heuristik masalah transportasi">Transportation problem heuristic</p>
                         <p class="project-meta"><span>2026</span><span data-lang-en="Operations research, C++" data-lang-id="Riset operasi, C++">Operations research, C++</span></p>
                         <p class="project-tagline" data-lang-en="One extra move that lets RBSM reach the optimal cost far more often." data-lang-id="Satu langkah tambahan yang membuat RBSM jauh lebih sering mencapai biaya optimal.">One extra move that lets RBSM reach the optimal cost far more often.</p>
+                        <div class="project-more"><details class="fold"><summary><span data-lang-en="Details" data-lang-id="Rincian">Details</span></summary>
+                        <div class="fold-body">
                         <p data-lang-en="RBSM only moves excess units straight from an over-allocated row to an under-allocated one. Our change lets an already-satisfied row act as a go-between (ER → S → NS across two columns) when that path is cheaper, and the rewritten search keeps each iteration at O(m²n), the same class as the original, instead of O(m³n²)." data-lang-id="RBSM hanya memindahkan kelebihan langsung dari baris ER ke baris NS. Modifikasi kami membolehkan baris yang sudah Satisfied menjadi perantara (ER → S → NS lewat dua kolom) jika jalur itu lebih murah, dan pencarian yang ditulis ulang menjaga tiap iterasi di O(m²n), sekelas dengan RBSM asli, bukan O(m³n²).">RBSM only moves excess units straight from an over-allocated row to an under-allocated one. Our change lets an already-satisfied row act as a go-between (ER → S → NS across two columns) when that path is cheaper, and the rewritten search keeps each iteration at O(m²n), the same class as the original, instead of O(m³n²).</p>
+                        </div></details>
                         <dl class="details">
                             <div><dt data-lang-en="Team" data-lang-id="Tim">Team</dt><dd data-lang-en="Group of four, Operations Research, ITS" data-lang-id="Kelompok empat orang, Riset Operasi, ITS">Group of four, Operations Research, ITS</dd></div>
-                        </dl>
+                        </dl></div>
                     </div>
                     <figure class="sheet results">
                         <table class="results-table">
@@ -405,11 +419,14 @@
                             <p class="project-sub">Money Assistant</p>
                             <p class="project-meta"><span>2025</span><span data-lang-en="Web, AI" data-lang-id="Web, AI">Web, AI</span></p>
                             <p class="project-tagline" data-lang-en="Your intelligent personal finance companion." data-lang-id="Asisten finansial pribadi cerdas Anda.">Your intelligent personal finance companion.</p>
-                            <dl class="details">
+                            <details class="fold"><summary><span data-lang-en="Details" data-lang-id="Rincian">Details</span></summary>
+                        <div class="fold-body">
+                        <dl class="details">
                                 <div><dt data-lang-en="Result" data-lang-id="Hasil">Result</dt><dd data-lang-en="Live, hosted by ITS at senopati.its.ac.id" data-lang-id="Sudah live, di-hosting ITS di senopati.its.ac.id">Live, hosted by ITS at senopati.its.ac.id</dd></div>
                                 <div><dt data-lang-en="Role" data-lang-id="Peran">Role</dt><dd>Frontend Web Engineer</dd></div>
                                 <div><dt data-lang-en="Scope" data-lang-id="Lingkup">Scope</dt><dd data-lang-en="Frontend engineering, AI integration, UI/UX, FinTech" data-lang-id="Rekayasa frontend, integrasi AI, UI/UX, FinTech">Frontend engineering, AI integration, UI/UX, FinTech</dd></div>
                             </dl>
+                        </div></details>
                             <a class="project-link" href="https://senopati.its.ac.id/mona" target="_blank" rel="noopener noreferrer" data-lang-en="Visit senopati.its.ac.id/mona" data-lang-id="Kunjungi senopati.its.ac.id/mona">Visit senopati.its.ac.id/mona</a>
                         </div>
                     </article>
@@ -423,11 +440,14 @@
                             <h3 data-lang-en="Product Recommendation System" data-lang-id="Sistem Rekomendasi Produk">Product Recommendation System</h3>
                             <p class="project-meta"><span>Web</span><span data-lang-en="Machine learning" data-lang-id="Pembelajaran mesin">Machine learning</span></p>
                             <p class="project-tagline" data-lang-en="Four recommenders, one dataset, compared side by side." data-lang-id="Empat algoritma rekomendasi, satu dataset, dibandingkan berdampingan.">Four recommenders, one dataset, compared side by side.</p>
-                            <dl class="details">
+                            <details class="fold"><summary><span data-lang-en="Details" data-lang-id="Rincian">Details</span></summary>
+                        <div class="fold-body">
+                        <dl class="details">
                                 <div><dt data-lang-en="Result" data-lang-id="Hasil">Result</dt><dd data-lang-en="KNN, SVD++, NCF and CBF compared live on the same Lazada review data" data-lang-id="KNN, SVD++, NCF, dan CBF dibandingkan langsung pada data ulasan Lazada yang sama">KNN, SVD++, NCF and CBF compared live on the same Lazada review data</dd></div>
-                                <div><dt data-lang-en="Role" data-lang-id="Peran">Role</dt><dd>ML / Frontend Engineer</dd></div>
+                                <div><dt data-lang-en="Role" data-lang-id="Peran">Role</dt><dd data-lang-en="ML / Frontend Engineer, MySQL database design" data-lang-id="ML / Frontend Engineer, perancangan basis data MySQL">ML / Frontend Engineer, MySQL database design</dd></div>
                                 <div><dt data-lang-en="Scope" data-lang-id="Lingkup">Scope</dt><dd data-lang-en="Recommender systems, sentiment analysis, frontend" data-lang-id="Sistem rekomendasi, analisis sentimen, frontend">Recommender systems, sentiment analysis, frontend</dd></div>
                             </dl>
+                        </div></details>
                             <a class="project-link" href="https://github.com/AdityaHandrian/kelompokfprsbp" target="_blank" rel="noopener noreferrer" data-lang-en="Source on GitHub" data-lang-id="Kode sumber di GitHub">Source on GitHub</a>
                         </div>
                     </article>
@@ -436,7 +456,7 @@
         </section>
 
         <!-- SKILLS & CERTIFICATIONS -->
-        <section class="section section--skills band" id="skills">
+        <section class="section section--skills band-light" id="skills">
             <div class="container">
                 <header class="section-head">
                     <h2 data-lang-en="tools &amp; proof." data-lang-id="alat &amp; bukti.">tools &amp; proof.</h2>
@@ -444,9 +464,11 @@
 
                 <div class="skills">
                     <dl class="skill-rows">
-                        <div><dt data-lang-en="Languages" data-lang-id="Bahasa">Languages</dt><dd>Python, C++, Dart, SQL</dd></div>
-                        <div><dt data-lang-en="Frameworks &amp; platforms" data-lang-id="Framework &amp; platform">Frameworks &amp; platforms</dt><dd>Laravel, Flutter, Firebase, AWS</dd></div>
-                        <div><dt data-lang-en="Design &amp; analysis" data-lang-id="Desain &amp; analisis">Design &amp; analysis</dt><dd>Figma, UI/UX, Excel, ArcGIS</dd></div>
+                        <div><dt data-lang-en="Business analysis" data-lang-id="Analisis bisnis">Business analysis</dt><dd>Requirements gathering, BRD, FSD, TSD, user stories, gap analysis, UAT, stakeholder mapping</dd></div>
+                        <div><dt data-lang-en="Methods" data-lang-id="Metodologi">Methods</dt><dd>Agile/Scrum, Waterfall, SDLC, UML</dd></div>
+                        <div><dt data-lang-en="Analysis &amp; design tools" data-lang-id="Tools analisis &amp; desain">Analysis &amp; design tools</dt><dd>Figma, Miro, Jira, Trello, Notion, Microsoft Project, StarUML, draw.io, ArcGIS</dd></div>
+                        <div><dt data-lang-en="Data &amp; analytics" data-lang-id="Data &amp; analitik">Data &amp; analytics</dt><dd>SQL, MySQL, Python, Power BI, Tableau, Excel, DBeaver</dd></div>
+                        <div><dt data-lang-en="Development" data-lang-id="Pengembangan">Development</dt><dd>C++, Dart, Laravel, Flutter, Firebase, AWS</dd></div>
                         <div><dt data-lang-en="Working with people" data-lang-id="Bekerja dengan orang">Working with people</dt><dd data-lang-en="Leadership, problem solving, team collaboration, time management" data-lang-id="Kepemimpinan, pemecahan masalah, kolaborasi tim, manajemen waktu">Leadership, problem solving, team collaboration, time management</dd></div>
                     </dl>
 
@@ -530,8 +552,8 @@
         </section>
 
         <!-- CONTACT -->
-        <section class="section section--contact contact" id="contact">
-            <div class="container">
+        <section class="section--contact contact" id="contact">
+            <div class="livery"><div class="container">
                 <header class="section-head section-head--split">
                     <h2 data-lang-en="let’s talk." data-lang-id="mari ngobrol.">let’s talk.</h2>
                     <p class="section-note" data-lang-en="I’m always open to discussing new opportunities, collaborations, creative ideas, or peer learning. The fastest way to reach me is email." data-lang-id="Saya selalu terbuka untuk mendiskusikan peluang baru, kolaborasi, ide kreatif, atau belajar bersama. Cara tercepat menghubungi saya adalah lewat email.">I’m always open to discussing new opportunities, collaborations, creative ideas, or peer learning. The fastest way to reach me is email.</p>
@@ -543,6 +565,10 @@
                         <button type="button" class="copy-btn" id="copyEmail" data-copy="adityahandriann@gmail.com" data-lang-en="Copy" data-lang-id="Salin">Copy</button>
                     </p>
 
+                </div>
+            </div></div>
+            <div class="container">
+                <div class="contact-links">
                     <ul class="contact-list">
                         <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/adityahandrian/" target="_blank" rel="noopener noreferrer">in/adityahandrian</a></li>
                         <li><span>GitHub</span><a href="https://github.com/AdityaHandrian" target="_blank" rel="noopener noreferrer">AdityaHandrian</a></li>
@@ -550,7 +576,7 @@
                         <li><span>X</span><a href="https://x.com/adtyhn" target="_blank" rel="noopener noreferrer">@adtyhn</a></li>
                         <li><span>Spotify</span><a href="https://open.spotify.com/user/31vlsg32rd5mjx43w27gpyc2yrqe" target="_blank" rel="noopener noreferrer" data-lang-en="What I’m listening to" data-lang-id="Yang sedang saya dengarkan">What I’m listening to</a></li>
                         <li><span data-lang-en="Share" data-lang-id="Bagikan">Share</span><span class="share-inline"><button type="button" class="text-btn js-copy-link" data-lang-en="Copy link" data-lang-id="Salin tautan">Copy link</button> / <a href="https://wa.me/?text=Muhammad%20Aditya%20Handrian%20%E2%80%94%20portfolio%3A%20https%3A%2F%2Fadityahandrian.github.io%2F" target="_blank" rel="noopener noreferrer">WhatsApp</a> / <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fadityahandrian.github.io%2F" target="_blank" rel="noopener noreferrer">LinkedIn</a> / <a href="https://x.com/intent/post?text=Muhammad%20Aditya%20Handrian%20%E2%80%94%20portfolio&amp;url=https%3A%2F%2Fadityahandrian.github.io%2F" target="_blank" rel="noopener noreferrer">X</a></span></li>
-                        <li><span data-lang-en="Resume" data-lang-id="CV">Resume</span><span><a href="assets/resume.pdf" target="_blank" class="js-resume-view" data-lang-en="View" data-lang-id="Lihat">View</a> / <a href="assets/resume.pdf" download="Muhammad_Aditya_Handrian_Resume.pdf" data-lang-en="Download PDF" data-lang-id="Unduh PDF">Download PDF</a></span></li>
+                        <li><span data-lang-en="Resume" data-lang-id="CV">Resume</span><span><a href="assets/resume.pdf" target="_blank" class="js-resume-view" data-lang-en="View" data-lang-id="Lihat">View</a> / <a class="js-resume-download" href="assets/resume.pdf" download="Muhammad_Aditya_Handrian_Resume.pdf" data-lang-en="Download PDF" data-lang-id="Unduh PDF">Download PDF</a></span></li>
                     </ul>
                 </div>
             </div>
@@ -579,6 +605,6 @@
         <p class="lightbox-desc" id="lightboxDesc"></p>
     </div>
 
-    <script src="script.js?v=7.1"></script>
+    <script src="script.js?v=8.1"></script>
 </body>
 </html>

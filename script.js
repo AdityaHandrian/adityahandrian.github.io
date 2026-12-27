@@ -6,7 +6,7 @@ const ALBUMS = {
         titleId: 'Bakti Sosial SoCare',
         descEn: 'Participating in community service programs to foster social awareness and support.',
         descId: 'Berpartisipasi dalam program bakti sosial untuk menumbuhkan kepedulian sosial dan memberikan bantuan.',
-        cover: 'assets/gallery/SOCARE/SOCARE 1.jpg',
+        cover: 'assets/gallery/SOCARE/DSCF9640.JPG',
         images: [
             'assets/gallery/SOCARE/SOCARE 1.jpg',
             'assets/gallery/SOCARE/SOCARE 2.jpg',
@@ -237,7 +237,7 @@ document.addEventListener('DOMContentLoaded', () => {
     buildCertSet();
     buildDatasetSet();
     initLanguage();
-    initTheme();
+    initMenu();
     initHeader();
     initSectionSpy();
     initLightbox();
@@ -254,11 +254,9 @@ document.addEventListener('DOMContentLoaded', () => {
 // ===== Reveal on scroll =====
 function initReveal() {
     if (!('IntersectionObserver' in window)) return;
-    document.documentElement.classList.add('js');
-
     const targets = document.querySelectorAll(
         '.section-head, .about-grid, .group-title, .entry, .thesis, .project, ' +
-        '.skill-rows > div, .certs, .album, .posts li, .contact-email, .contact-list'
+        '.skill-rows > div, .certs, .album, .posts li, .contact-list'
     );
     targets.forEach(el => el.classList.add('rv'));
 
@@ -273,22 +271,27 @@ function initReveal() {
     targets.forEach(el => observer.observe(el));
 }
 
-// ===== Theme =====
-// No saved choice means "follow the system"; the button pins an explicit choice.
-function initTheme() {
-    const btn = document.getElementById('themeToggle');
-    if (!btn) return;
+// ===== Section menu on narrow screens =====
+function initMenu() {
+    const btn = document.getElementById('menuBtn');
+    const nav = document.getElementById('siteNav');
+    if (!btn || !nav) return;
 
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const isDark = () => {
-        const set = document.documentElement.getAttribute('data-theme');
-        return set ? set === 'dark' : media.matches;
+    const setOpen = open => {
+        nav.classList.toggle('is-open', open);
+        btn.setAttribute('aria-expanded', String(open));
     };
 
-    btn.addEventListener('click', () => {
-        const next = isDark() ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', next);
-        storageSet('theme', next);
+    btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
+    nav.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('click', e => {
+        if (!e.target.closest('#siteNav, #menuBtn')) setOpen(false);
+    });
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+            setOpen(false);
+            btn.focus();
+        }
     });
 }
 
@@ -354,6 +357,10 @@ function initSectionSpy() {
             }
         });
     }, { rootMargin: '-45% 0px -50% 0px' });
+
+    // The hero has no link of its own; seeing it clears the highlight
+    const hero = document.getElementById('top');
+    if (hero) observer.observe(hero);
 
     Object.keys(byId).forEach(id => {
         const section = document.getElementById(id);
@@ -691,14 +698,22 @@ function initCopyEmail() {
     });
 }
 
-// ===== Resume "view" links =====
-// Mobile browsers often download PDFs instead of showing them; route through Google's viewer there.
+// ===== Resume links =====
+// The CV follows the page language: resume.pdf is English, resume-id.pdf Indonesian.
+// Mobile browsers often download PDFs instead of showing them; "view" links go through Google's viewer there.
 function initResumeLinks() {
     const isLocal = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
     const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-    if (isLocal || !isMobile) return;
 
-    const viewer = 'https://docs.google.com/viewer?url=' +
-        encodeURIComponent('https://adityahandrian.github.io/assets/resume.pdf') + '&embedded=true';
-    document.querySelectorAll('.js-resume-view').forEach(a => { a.href = viewer; });
+    function update() {
+        const file = currentLang() === 'id' ? 'assets/resume-id.pdf' : 'assets/resume.pdf';
+        const view = isMobile && !isLocal
+            ? 'https://docs.google.com/viewer?url=' + encodeURIComponent(SITE_URL + file) + '&embedded=true'
+            : file;
+        document.querySelectorAll('.js-resume-view').forEach(a => { a.href = view; });
+        document.querySelectorAll('.js-resume-download').forEach(a => { a.href = file; });
+    }
+
+    update();
+    document.addEventListener('langchange', update);
 }
