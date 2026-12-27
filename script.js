@@ -627,7 +627,8 @@ function initCertPeek() {
 }
 
 // ===== Share =====
-// Phones get the native share sheet with the QR card and contact text; elsewhere the button opens a small menu.
+// The system share sheet sends the QR card and the contact text together to whichever app is picked.
+// Browsers that cannot share files get a small menu instead.
 const SITE_URL = 'https://adityahandrian.github.io/';
 
 function shareText() {
@@ -659,23 +660,38 @@ function initShare() {
         document.querySelectorAll('.js-share-mail').forEach(a => {
             a.href = 'mailto:?subject=' + encodeURIComponent('Muhammad Aditya Handrian') + '&body=' + encodeURIComponent(shareText().replace(/\n/g, '\r\n'));
         });
-        document.querySelectorAll('.js-share-card').forEach(a => { a.href = shareCardPath(); });
     };
     updateLinks();
     document.addEventListener('langchange', updateLinks);
 
-    // "Copy link" buttons live both in the menu and in the contact list
-    document.querySelectorAll('.js-copy-link, .js-copy-contacts').forEach(copy => {
-        const contacts = copy.classList.contains('js-copy-contacts');
+    // One click saves the QR card and copies the text, which already holds the link and every contact
+    document.querySelectorAll('.js-share-all').forEach(all => {
+        all.addEventListener('click', async () => {
+            const copied = navigator.clipboard
+                ? await navigator.clipboard.writeText(shareText()).then(() => true, () => false)
+                : false;
+            const link = document.createElement('a');
+            link.href = shareCardPath();
+            link.download = 'Muhammad_Aditya_Handrian.jpg';
+            link.click();
+            const isId = currentLang() === 'id';
+            all.textContent = copied
+                ? (isId ? 'Tersimpan & tersalin' : 'Saved and copied')
+                : (isId ? 'Kartu diunduh' : 'Card downloading');
+            setTimeout(() => {
+                all.textContent = all.getAttribute(currentLang() === 'id' ? 'data-lang-id' : 'data-lang-en');
+            }, 2400);
+        });
+    });
+
+    document.querySelectorAll('.js-copy-link').forEach(copy => {
         if (!navigator.clipboard) {
             copy.hidden = true;
             return;
         }
         copy.addEventListener('click', () => {
-            navigator.clipboard.writeText(contacts ? shareText() : SITE_URL).then(() => {
-                copy.textContent = contacts
-                    ? (currentLang() === 'id' ? 'Teks disalin' : 'Text copied')
-                    : (currentLang() === 'id' ? 'Tautan disalin' : 'Link copied');
+            navigator.clipboard.writeText(SITE_URL).then(() => {
+                copy.textContent = currentLang() === 'id' ? 'Tautan disalin' : 'Link copied';
                 setTimeout(() => {
                     copy.textContent = copy.getAttribute(currentLang() === 'id' ? 'data-lang-id' : 'data-lang-en');
                 }, 1800);
@@ -690,7 +706,14 @@ function initShare() {
         btn.setAttribute('aria-expanded', String(open));
     };
 
-    const useNative = navigator.share && window.matchMedia('(pointer: coarse)').matches;
+    const canShareFiles = () => {
+        try {
+            return navigator.canShare({ files: [new File([''], 'card.jpg', { type: 'image/jpeg' })] });
+        } catch {
+            return false;
+        }
+    };
+    const useNative = navigator.share && (canShareFiles() || window.matchMedia('(pointer: coarse)').matches);
 
     // The share sheet only opens straight from a tap, so the card has to be loaded beforehand
     let card = null;
@@ -716,7 +739,7 @@ function initShare() {
             const data = { title: 'Muhammad Aditya Handrian', text: shareText() };
             const withCard = card && { ...data, files: [card] };
             navigator.share(withCard && navigator.canShare && navigator.canShare(withCard) ? withCard : data)
-                .catch(() => { /* dismissed */ });
+                .catch(err => { if (err.name !== 'AbortError') setOpen(true); });
             return;
         }
         setOpen(menu.hidden);
