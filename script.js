@@ -627,22 +627,55 @@ function initCertPeek() {
 }
 
 // ===== Share =====
-// Phones get the native share sheet; elsewhere the button opens a small menu.
+// Phones get the native share sheet with the QR card and contact text; elsewhere the button opens a small menu.
 const SITE_URL = 'https://adityahandrian.github.io/';
+
+function shareText() {
+    const intro = currentLang() === 'id'
+        ? 'Portofolio Muhammad Aditya Handrian, mahasiswa Informatika ITS'
+        : 'Portfolio of Muhammad Aditya Handrian, Informatics student at ITS';
+    return [
+        intro,
+        SITE_URL,
+        '',
+        'Email: adityahandriann@gmail.com',
+        'LinkedIn: https://www.linkedin.com/in/adityahandrian/',
+        'GitHub: https://github.com/AdityaHandrian',
+        'Instagram: https://www.instagram.com/adityahandrian/',
+        'X: https://x.com/adtyhn'
+    ].join('\n');
+}
+
+const shareCardPath = () => currentLang() === 'id' ? 'assets/share-card-id.jpg' : 'assets/share-card-en.jpg';
 
 function initShare() {
     const btn = document.getElementById('shareBtn');
     const menu = document.getElementById('shareMenu');
 
+    // Text and card follow the page language
+    const updateLinks = () => {
+        const text = encodeURIComponent(shareText());
+        document.querySelectorAll('.js-share-wa').forEach(a => { a.href = 'https://wa.me/?text=' + text; });
+        document.querySelectorAll('.js-share-mail').forEach(a => {
+            a.href = 'mailto:?subject=' + encodeURIComponent('Muhammad Aditya Handrian') + '&body=' + encodeURIComponent(shareText().replace(/\n/g, '\r\n'));
+        });
+        document.querySelectorAll('.js-share-card').forEach(a => { a.href = shareCardPath(); });
+    };
+    updateLinks();
+    document.addEventListener('langchange', updateLinks);
+
     // "Copy link" buttons live both in the menu and in the contact list
-    document.querySelectorAll('.js-copy-link').forEach(copy => {
+    document.querySelectorAll('.js-copy-link, .js-copy-contacts').forEach(copy => {
+        const contacts = copy.classList.contains('js-copy-contacts');
         if (!navigator.clipboard) {
             copy.hidden = true;
             return;
         }
         copy.addEventListener('click', () => {
-            navigator.clipboard.writeText(SITE_URL).then(() => {
-                copy.textContent = currentLang() === 'id' ? 'Tautan disalin' : 'Link copied';
+            navigator.clipboard.writeText(contacts ? shareText() : SITE_URL).then(() => {
+                copy.textContent = contacts
+                    ? (currentLang() === 'id' ? 'Teks disalin' : 'Text copied')
+                    : (currentLang() === 'id' ? 'Tautan disalin' : 'Link copied');
                 setTimeout(() => {
                     copy.textContent = copy.getAttribute(currentLang() === 'id' ? 'data-lang-id' : 'data-lang-en');
                 }, 1800);
@@ -657,16 +690,33 @@ function initShare() {
         btn.setAttribute('aria-expanded', String(open));
     };
 
-    const isTouch = window.matchMedia('(pointer: coarse)').matches;
+    const useNative = navigator.share && window.matchMedia('(pointer: coarse)').matches;
+
+    // The share sheet only opens straight from a tap, so the card has to be loaded beforehand
+    let card = null;
+    const loadCard = () => {
+        const path = shareCardPath();
+        card = null;
+        fetch(path)
+            .then(res => res.ok ? res.blob() : Promise.reject(new Error(String(res.status))))
+            .then(blob => {
+                if (path === shareCardPath()) card = new File([blob], 'Muhammad_Aditya_Handrian.jpg', { type: 'image/jpeg' });
+            })
+            .catch(() => { /* the text is still shared without the card */ });
+    };
+    if (useNative) {
+        if (document.readyState === 'complete') loadCard();
+        else window.addEventListener('load', loadCard);
+        document.addEventListener('langchange', loadCard);
+    }
 
     btn.addEventListener('click', e => {
         e.stopPropagation();
-        if (navigator.share && isTouch) {
-            navigator.share({
-                title: 'Muhammad Aditya Handrian',
-                text: currentLang() === 'id' ? 'Portofolio Muhammad Aditya Handrian' : 'Portfolio of Muhammad Aditya Handrian',
-                url: SITE_URL
-            }).catch(() => { /* dismissed */ });
+        if (useNative) {
+            const data = { title: 'Muhammad Aditya Handrian', text: shareText() };
+            const withCard = card && { ...data, files: [card] };
+            navigator.share(withCard && navigator.canShare && navigator.canShare(withCard) ? withCard : data)
+                .catch(() => { /* dismissed */ });
             return;
         }
         setOpen(menu.hidden);
