@@ -631,19 +631,22 @@ function initCertPeek() {
 // Browsers that cannot share files get a small menu instead.
 const SITE_URL = 'https://adityahandrian.github.io/';
 
+// Short addresses without labels, so each one fits on a single line in a chat bubble
 function shareText() {
-    const intro = currentLang() === 'id'
-        ? 'Portofolio Muhammad Aditya Handrian, mahasiswa Informatika ITS'
-        : 'Portfolio of Muhammad Aditya Handrian, Informatics student at ITS';
+    const isId = currentLang() === 'id';
     return [
-        intro,
-        SITE_URL,
+        'Muhammad Aditya Handrian',
+        isId ? 'Mahasiswa Informatika ITS' : 'Informatics student at ITS',
         '',
-        'Email: adityahandriann@gmail.com',
-        'LinkedIn: https://www.linkedin.com/in/adityahandrian/',
-        'GitHub: https://github.com/AdityaHandrian',
-        'Instagram: https://www.instagram.com/adityahandrian/',
-        'X: https://x.com/adtyhn'
+        isId ? 'Portofolio:' : 'Portfolio:',
+        'https://adityahandrian.github.io',
+        '',
+        isId ? 'Kontak:' : 'Contact:',
+        'adityahandriann@gmail.com',
+        'linkedin.com/in/adityahandrian',
+        'github.com/AdityaHandrian',
+        'instagram.com/adityahandrian',
+        'x.com/adtyhn'
     ].join('\n');
 }
 
