@@ -30,15 +30,15 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
     <script>document.documentElement.classList.add('js');</script>
     <meta name="theme-color" content="#181818">
-    <link rel="stylesheet" href="style.css?v=8.0">
+    <link rel="stylesheet" href="style.css?v=8.1">
 </head>
 <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main" data-lang-en="Skip to content" data-lang-id="Langsung ke isi">Skip to content</a>
 
     <header class="site-header" id="siteHeader">
         <div class="container header-inner">
-            <a href="#top" class="wordmark" aria-label="Aditya Handrian, back to top"><svg class="mark" viewBox="5 12 52 40" width="42" height="32" aria-hidden="true"><path class="mark-letters" d="M26 12h9v16h13V12h9v40h-9V36H35v16h-9V29L15 52H5z"/><path class="mark-bar" d="M20.8 37H26v8h-9.1z"/></svg><span class="wordmark-text">Aditya Handrian</span></a>
-            <nav class="site-nav" id="siteNav" aria-label="Sections">
+            <a href="#top" class="wordmark" aria-label="Aditya Handrian, back to top" data-aria-id="Aditya Handrian, kembali ke atas"><svg class="mark" viewBox="5 12 52 40" width="42" height="32" aria-hidden="true"><path class="mark-letters" d="M26 12h9v16h13V12h9v40h-9V36H35v16h-9V29L15 52H5z"/><path class="mark-bar" d="M20.8 37H26v8h-9.1z"/></svg><span class="wordmark-text">Aditya Handrian</span></a>
+            <nav class="site-nav" id="siteNav" aria-label="Sections" data-aria-id="Bagian halaman">
                 <a href="#about" data-lang-en="About" data-lang-id="Tentang">About</a>
                 <a href="#experience" data-lang-en="Experience" data-lang-id="Pengalaman">Experience</a>
                 <a href="#research" data-lang-en="Research" data-lang-id="Riset">Research</a>
@@ -49,18 +49,18 @@
                 <a href="#contact" data-lang-en="Contact" data-lang-id="Kontak">Contact</a>
             </nav>
             <div class="header-controls">
-                <div class="lang-switch" role="group" aria-label="Language">
+                <div class="lang-switch" role="group" aria-label="Language" data-aria-id="Bahasa">
                     <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
                     <button type="button" data-set-lang="id" aria-pressed="false">ID</button>
                 </div>
                 <div class="share">
-                    <button type="button" class="share-btn" id="shareBtn" aria-haspopup="true" aria-expanded="false" aria-controls="shareMenu" data-lang-en="Share" data-lang-id="Bagikan">Share</button>
+                    <button type="button" class="share-btn" id="shareBtn" aria-expanded="false" aria-controls="shareMenu" data-lang-en="Share" data-lang-id="Bagikan">Share</button>
                     <div class="share-menu" id="shareMenu" hidden>
                         <button type="button" class="js-copy-link" data-lang-en="Copy link" data-lang-id="Salin tautan">Copy link</button>
-                        <a href="https://wa.me/?text=Muhammad%20Aditya%20Handrian%20%E2%80%94%20portfolio%3A%20https%3A%2F%2Fadityahandrian.github.io%2F" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                        <a href="https://wa.me/?text=Muhammad%20Aditya%20Handrian%2C%20portfolio%3A%20https%3A%2F%2Fadityahandrian.github.io%2F" target="_blank" rel="noopener noreferrer">WhatsApp</a>
                         <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fadityahandrian.github.io%2F" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                        <a href="https://x.com/intent/post?text=Muhammad%20Aditya%20Handrian%20%E2%80%94%20portfolio&amp;url=https%3A%2F%2Fadityahandrian.github.io%2F" target="_blank" rel="noopener noreferrer">X</a>
-                        <a href="mailto:?subject=Muhammad%20Aditya%20Handrian%20%E2%80%94%20portfolio&amp;body=https%3A%2F%2Fadityahandrian.github.io%2F">Email</a>
+                        <a href="https://x.com/intent/post?text=Muhammad%20Aditya%20Handrian%2C%20portfolio&amp;url=https%3A%2F%2Fadityahandrian.github.io%2F" target="_blank" rel="noopener noreferrer">X</a>
+                        <a href="mailto:?subject=Muhammad%20Aditya%20Handrian%2C%20portfolio&amp;body=https%3A%2F%2Fadityahandrian.github.io%2F">Email</a>
                     </div>
                 </div>
                 <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav" data-lang-en="Menu" data-lang-id="Menu">Menu</button>
@@ -73,7 +73,7 @@
         <!-- HERO -->
         <section class="hero" id="top">
             <figure class="hero-photo">
-                <img src="assets/gallery/SOCARE/DSCF9121.JPG" alt="Muhammad Aditya Handrian speaking into a microphone at a SoCare event" width="1200" height="800" fetchpriority="high">
+                <img src="assets/gallery/SOCARE/DSCF9121.JPG" alt="Muhammad Aditya Handrian speaking into a microphone at a SoCare event" data-alt-id="Muhammad Aditya Handrian berbicara dengan mikrofon di acara SoCare" width="1200" height="800" fetchpriority="high">
             </figure>
             <div class="container hero-text">
                     <h1 class="name">Muhammad Aditya Handrian</h1>
@@ -108,7 +108,7 @@
                     </p>
                 </div>
                 <figure class="portrait">
-                        <img src="assets/profile-cutout.webp" alt="Portrait of Muhammad Aditya Handrian" width="760" height="950" loading="lazy">
+                        <img src="assets/profile-cutout.webp" alt="Portrait of Muhammad Aditya Handrian" data-alt-id="Potret Muhammad Aditya Handrian" width="760" height="950" loading="lazy">
                     </figure>
             </div>
         </section>
@@ -162,7 +162,7 @@
                             <td class="when">Sep 2025</td>
                             <td class="when" data-lang-en="Dec 2025" data-lang-id="Des 2025">Dec 2025</td>
                             <td class="role"><span>Frontend Web Engineer, MONA</span> <span class="org">ITS</span></td>
-                            <td class="notes" data-lang-en="Built the frontend of MONA, an AI-powered personal finance app." data-lang-id="Membangun frontend MONA, aplikasi keuangan pribadi berbasis AI.">Built the frontend of MONA, an AI-powered personal finance app.</td>
+                            <td class="notes" data-lang-en="Built the frontend of MONA, a personal finance app with an AI assistant." data-lang-id="Membangun frontend MONA, aplikasi keuangan pribadi dengan asisten AI.">Built the frontend of MONA, a personal finance app with an AI assistant.</td>
                         </tr>
                         <tr class="entry">
                             <td class="when" data-lang-en="Aug 2025" data-lang-id="Agt 2025">Aug 2025</td>
@@ -227,32 +227,32 @@
 
                 <figure class="thesis-samples">
                         <div class="thesis-samples__row">
-                            <button type="button" class="thesis-sample" data-cursor="view" data-album="dataset" data-index="0" data-sample-img="assets/research/sample-spring.jpg" data-sample-brand="Alberta Ferretti" data-sample-season="Spring 2021">
-                                <img src="assets/research/sample-spring.jpg" alt="Alberta Ferretti, Spring 2021, runway look" loading="lazy" width="480" height="720">
+                            <button type="button" class="thesis-sample" data-album="dataset" data-index="0" data-sample-img="assets/research/sample-spring.jpg" data-sample-brand="Alberta Ferretti" data-sample-season="Spring 2021">
+                                <img src="assets/research/sample-spring.jpg" alt="Alberta Ferretti, Spring 2021, runway look" data-alt-id="Busana runway Alberta Ferretti, Spring 2021" loading="lazy" width="480" height="720">
                                 <span>Spring</span>
                             </button>
-                            <button type="button" class="thesis-sample" data-cursor="view" data-album="dataset" data-index="1" data-sample-img="assets/research/sample-fall.jpg" data-sample-brand="Jil Sander" data-sample-season="Fall 2023">
-                                <img src="assets/research/sample-fall.jpg" alt="Jil Sander, Fall 2023, runway look" loading="lazy" width="480" height="720">
+                            <button type="button" class="thesis-sample" data-album="dataset" data-index="1" data-sample-img="assets/research/sample-fall.jpg" data-sample-brand="Jil Sander" data-sample-season="Fall 2023">
+                                <img src="assets/research/sample-fall.jpg" alt="Jil Sander, Fall 2023, runway look" data-alt-id="Busana runway Jil Sander, Fall 2023" loading="lazy" width="480" height="720">
                                 <span>Fall</span>
                             </button>
-                            <button type="button" class="thesis-sample" data-cursor="view" data-album="dataset" data-index="2" data-sample-img="assets/research/sample-resort.jpg" data-sample-brand="Max Mara" data-sample-season="Resort 2023">
-                                <img src="assets/research/sample-resort.jpg" alt="Max Mara, Resort 2023, runway look" loading="lazy" width="480" height="720">
+                            <button type="button" class="thesis-sample" data-album="dataset" data-index="2" data-sample-img="assets/research/sample-resort.jpg" data-sample-brand="Max Mara" data-sample-season="Resort 2023">
+                                <img src="assets/research/sample-resort.jpg" alt="Max Mara, Resort 2023, runway look" data-alt-id="Busana runway Max Mara, Resort 2023" loading="lazy" width="480" height="720">
                                 <span>Resort</span>
                             </button>
-                            <button type="button" class="thesis-sample" data-cursor="view" data-album="dataset" data-index="3" data-sample-img="assets/research/sample-prefall.jpg" data-sample-brand="Christian Dior" data-sample-season="Pre-Fall 2022">
-                                <img src="assets/research/sample-prefall.jpg" alt="Christian Dior, Pre-Fall 2022, runway look" loading="lazy" width="480" height="720">
+                            <button type="button" class="thesis-sample" data-album="dataset" data-index="3" data-sample-img="assets/research/sample-prefall.jpg" data-sample-brand="Christian Dior" data-sample-season="Pre-Fall 2022">
+                                <img src="assets/research/sample-prefall.jpg" alt="Christian Dior, Pre-Fall 2022, runway look" data-alt-id="Busana runway Christian Dior, Pre-Fall 2022" loading="lazy" width="480" height="720">
                                 <span>Pre-Fall</span>
                             </button>
                         </div>
                         <figcaption data-lang-en="Dataset samples from Vogue Runway, one per season." data-lang-id="Contoh dataset dari Vogue Runway, satu per musim.">Dataset samples from Vogue Runway, one per season.</figcaption>
                     </figure>
 
-                    <figure class="sheet thesis-figures">
-                    <button type="button" class="thesis-thumb" data-cursor="view" data-album="research" data-index="0">
+                    <figure class="thesis-figures">
+                    <button type="button" class="thesis-thumb" data-album="research" data-index="0">
                         <img src="assets/research/style-clusters.jpg" alt="" loading="lazy" width="1587" height="1375">
                         <span data-lang-en="Style clusters on UMAP (PCA + K-Means, 17 clusters)" data-lang-id="Klaster gaya pada UMAP (PCA + K-Means, 17 klaster)">Style clusters on UMAP (PCA + K-Means, 17 clusters)</span>
                     </button>
-                    <button type="button" class="thesis-thumb" data-cursor="view" data-album="research" data-index="1">
+                    <button type="button" class="thesis-thumb" data-album="research" data-index="1">
                         <img src="assets/research/cluster-trends.jpg" alt="" loading="lazy" width="1400" height="1219">
                         <span data-lang-en="Cluster popularity per year, 2019 to 2023" data-lang-id="Popularitas klaster per tahun, 2019 hingga 2023">Cluster popularity per year, 2019 to 2023</span>
                     </button>
@@ -329,9 +329,9 @@
                         <a class="project-link" href="https://github.com/AdityaHandrian/Pelita" target="_blank" rel="noopener noreferrer" data-lang-en="Source on GitHub" data-lang-id="Kode sumber di GitHub">Source on GitHub</a>
                     </div>
                     <div class="project-shots project-shots--phone">
-                        <button type="button" class="shot" data-cursor="view" data-album="project-pelita" data-index="0" data-kind="product"><img src="assets/Project/Pelita/d7e94b10-2734-49cf-8708-bcc07bcc9039.jpg" alt="Pelita app screenshot 1" loading="lazy" width="782" height="1600"></button>
-                        <button type="button" class="shot" data-cursor="view" data-album="project-pelita" data-index="1" data-kind="product"><img src="assets/Project/Pelita/b0dc643f-a807-4aff-bc85-608408d337e7.jpg" alt="Pelita app screenshot 2" loading="lazy" width="782" height="1600"></button>
-                        <button type="button" class="shot" data-cursor="view" data-album="project-pelita" data-index="2" data-kind="product"><img src="assets/Project/Pelita/8415ea43-351f-4734-b07c-0012fa416c3e.jpg" alt="Pelita app screenshot 3" loading="lazy" width="782" height="1600"></button>
+                        <button type="button" class="shot" data-album="project-pelita" data-index="0" data-kind="product"><img src="assets/Project/Pelita/d7e94b10-2734-49cf-8708-bcc07bcc9039.jpg" alt="Pelita app screenshot 1" data-alt-id="Tangkapan layar aplikasi Pelita 1" loading="lazy" width="782" height="1600"></button>
+                        <button type="button" class="shot" data-album="project-pelita" data-index="1" data-kind="product"><img src="assets/Project/Pelita/b0dc643f-a807-4aff-bc85-608408d337e7.jpg" alt="Pelita app screenshot 2" data-alt-id="Tangkapan layar aplikasi Pelita 2" loading="lazy" width="782" height="1600"></button>
+                        <button type="button" class="shot" data-album="project-pelita" data-index="2" data-kind="product"><img src="assets/Project/Pelita/8415ea43-351f-4734-b07c-0012fa416c3e.jpg" alt="Pelita app screenshot 3" data-alt-id="Tangkapan layar aplikasi Pelita 3" loading="lazy" width="782" height="1600"></button>
                     </div>
                 </article>
 
@@ -352,9 +352,9 @@
                         </dl></div>
                     </div>
                     <div class="project-shots project-shots--game">
-                        <button type="button" class="shot" data-cursor="view" data-album="project-manasik" data-index="0" data-kind="product"><img src="assets/Project/Paham Manasik/tawaf.jpg" alt="Paham Manasik: tawaf beside the Kaaba, with a round counter and a body direction indicator" loading="lazy" width="1600" height="900"></button>
-                        <button type="button" class="shot" data-cursor="view" data-album="project-manasik" data-index="1" data-kind="product"><img src="assets/Project/Paham Manasik/sai.jpg" alt="Paham Manasik: walking the sa’i route towards Safa" loading="lazy" width="1600" height="900"></button>
-                        <button type="button" class="shot" data-cursor="view" data-album="project-manasik" data-index="2" data-kind="product"><img src="assets/Project/Paham Manasik/menu.jpg" alt="Paham Manasik: main menu" loading="lazy" width="1600" height="900"></button>
+                        <button type="button" class="shot" data-album="project-manasik" data-index="0" data-kind="product"><img src="assets/Project/Paham Manasik/tawaf.jpg" alt="Paham Manasik: tawaf beside the Kaaba, with a round counter and a body direction indicator" data-alt-id="Paham Manasik: tawaf di samping Ka’bah, dengan penghitung putaran dan penunjuk arah badan" loading="lazy" width="1600" height="900"></button>
+                        <button type="button" class="shot" data-album="project-manasik" data-index="1" data-kind="product"><img src="assets/Project/Paham Manasik/sai.jpg" alt="Paham Manasik: walking the sa’i route towards Safa" data-alt-id="Paham Manasik: berjalan di jalur sa’i menuju Safa" loading="lazy" width="1600" height="900"></button>
+                        <button type="button" class="shot" data-album="project-manasik" data-index="2" data-kind="product"><img src="assets/Project/Paham Manasik/menu.jpg" alt="Paham Manasik: main menu" data-alt-id="Paham Manasik: menu utama" loading="lazy" width="1600" height="900"></button>
                     </div>
                 </article>
 
@@ -372,7 +372,7 @@
                             <div><dt data-lang-en="Team" data-lang-id="Tim">Team</dt><dd data-lang-en="Group of four, Operations Research, ITS" data-lang-id="Kelompok empat orang, Riset Operasi, ITS">Group of four, Operations Research, ITS</dd></div>
                         </dl></div>
                     </div>
-                    <figure class="sheet results">
+                    <figure class="results">
                         <table class="results-table">
                             <thead>
                                 <tr>
@@ -402,16 +402,16 @@
                         <figcaption data-lang-en="Optimality over 3,000 random problems. Chain Transfer took 112 ms per 100×100 problem before the search was rewritten." data-lang-id="Optimalitas dari 3.000 soal acak. Chain Transfer butuh 112 ms per soal 100×100 sebelum pencariannya ditulis ulang.">Optimality over 3,000 random problems. Chain Transfer took 112 ms per 100×100 problem before the search was rewritten.</figcaption>
                     </figure>
                     <div class="project-shots project-shots--slides">
-                        <button type="button" class="shot" data-cursor="view" data-album="project-rbsm" data-index="0" data-kind="product"><img src="assets/Project/RBSM/slide-20.jpg" alt="Slide comparing original RBSM (total cost 995) with Chain Transfer RBSM (835)" loading="lazy" width="1467" height="825"></button>
-                        <button type="button" class="shot" data-cursor="view" data-album="project-rbsm" data-index="1" data-kind="product"><img src="assets/Project/RBSM/slide-13.jpg" alt="Slide explaining the chain transfer idea: ER to S to NS" loading="lazy" width="1467" height="825"></button>
+                        <button type="button" class="shot" data-album="project-rbsm" data-index="0" data-kind="product"><img src="assets/Project/RBSM/slide-20.jpg" alt="Slide comparing original RBSM (total cost 995) with Chain Transfer RBSM (835)" data-alt-id="Slide perbandingan RBSM asli (biaya total 995) dengan Chain Transfer RBSM (835)" loading="lazy" width="1467" height="825"></button>
+                        <button type="button" class="shot" data-album="project-rbsm" data-index="1" data-kind="product"><img src="assets/Project/RBSM/slide-13.jpg" alt="Slide explaining the chain transfer idea: ER to S to NS" data-alt-id="Slide penjelasan ide transfer berantai: ER ke S ke NS" loading="lazy" width="1467" height="825"></button>
                     </div>
                 </article>
 
                 <div class="project-pair">
                     <article class="project project--card">
                         <div class="project-shots project-shots--wide">
-                            <button type="button" class="shot" data-cursor="view" data-album="project-mona" data-index="0" data-kind="product"><img src="assets/Project/Mona/image.png" alt="MONA dashboard screenshot" loading="lazy" width="1919" height="911"></button>
-                            <button type="button" class="shot" data-cursor="view" data-album="project-mona" data-index="1" data-kind="product"><img src="assets/Project/Mona/image (1).png" alt="MONA screenshot" loading="lazy" width="1058" height="812"></button>
+                            <button type="button" class="shot" data-album="project-mona" data-index="0" data-kind="product"><img src="assets/Project/Mona/image.png" alt="MONA dashboard screenshot" data-alt-id="Tangkapan layar dasbor MONA" loading="lazy" width="1919" height="911"></button>
+                            <button type="button" class="shot" data-album="project-mona" data-index="1" data-kind="product"><img src="assets/Project/Mona/image (1).png" alt="MONA screenshot" data-alt-id="Tangkapan layar MONA" loading="lazy" width="1058" height="812"></button>
                         </div>
                         <div class="project-text">
                             <h3>MONA</h3>
@@ -432,8 +432,8 @@
 
                     <article class="project project--card">
                         <div class="project-shots project-shots--wide">
-                            <button type="button" class="shot" data-cursor="view" data-album="project-rec" data-index="0" data-kind="product"><img src="assets/Project/Product Recommendation System/0.png" alt="Recommendation system screenshot 1" loading="lazy" width="1258" height="870"></button>
-                            <button type="button" class="shot" data-cursor="view" data-album="project-rec" data-index="1" data-kind="product"><img src="assets/Project/Product Recommendation System/0 (1).png" alt="Recommendation system screenshot 2" loading="lazy" width="1165" height="839"></button>
+                            <button type="button" class="shot" data-album="project-rec" data-index="0" data-kind="product"><img src="assets/Project/Product Recommendation System/0.png" alt="Recommendation system screenshot 1" data-alt-id="Tangkapan layar sistem rekomendasi 1" loading="lazy" width="1258" height="870"></button>
+                            <button type="button" class="shot" data-album="project-rec" data-index="1" data-kind="product"><img src="assets/Project/Product Recommendation System/0 (1).png" alt="Recommendation system screenshot 2" data-alt-id="Tangkapan layar sistem rekomendasi 2" loading="lazy" width="1165" height="839"></button>
                         </div>
                         <div class="project-text">
                             <h3 data-lang-en="Product Recommendation System" data-lang-id="Sistem Rekomendasi Produk">Product Recommendation System</h3>
@@ -573,7 +573,7 @@
                         <li><span>Instagram</span><a href="https://www.instagram.com/adityahandrian/" target="_blank" rel="noopener noreferrer">@adityahandrian</a></li>
                         <li><span>X</span><a href="https://x.com/adtyhn" target="_blank" rel="noopener noreferrer">@adtyhn</a></li>
                         <li><span>Spotify</span><a href="https://open.spotify.com/user/31vlsg32rd5mjx43w27gpyc2yrqe" target="_blank" rel="noopener noreferrer" data-lang-en="What I’m listening to" data-lang-id="Yang sedang saya dengarkan">What I’m listening to</a></li>
-                        <li><span data-lang-en="Share" data-lang-id="Bagikan">Share</span><span class="share-inline"><button type="button" class="text-btn js-copy-link" data-lang-en="Copy link" data-lang-id="Salin tautan">Copy link</button> / <a href="https://wa.me/?text=Muhammad%20Aditya%20Handrian%20%E2%80%94%20portfolio%3A%20https%3A%2F%2Fadityahandrian.github.io%2F" target="_blank" rel="noopener noreferrer">WhatsApp</a> / <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fadityahandrian.github.io%2F" target="_blank" rel="noopener noreferrer">LinkedIn</a> / <a href="https://x.com/intent/post?text=Muhammad%20Aditya%20Handrian%20%E2%80%94%20portfolio&amp;url=https%3A%2F%2Fadityahandrian.github.io%2F" target="_blank" rel="noopener noreferrer">X</a></span></li>
+                        <li><span data-lang-en="Share" data-lang-id="Bagikan">Share</span><span class="share-inline"><button type="button" class="text-btn js-copy-link" data-lang-en="Copy link" data-lang-id="Salin tautan">Copy link</button> / <a href="https://wa.me/?text=Muhammad%20Aditya%20Handrian%2C%20portfolio%3A%20https%3A%2F%2Fadityahandrian.github.io%2F" target="_blank" rel="noopener noreferrer">WhatsApp</a> / <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fadityahandrian.github.io%2F" target="_blank" rel="noopener noreferrer">LinkedIn</a> / <a href="https://x.com/intent/post?text=Muhammad%20Aditya%20Handrian%2C%20portfolio&amp;url=https%3A%2F%2Fadityahandrian.github.io%2F" target="_blank" rel="noopener noreferrer">X</a></span></li>
                         <li><span data-lang-en="Resume" data-lang-id="CV">Resume</span><span><a href="assets/resume.pdf" target="_blank" class="js-resume-view" data-lang-en="View" data-lang-id="Lihat">View</a> / <a class="js-resume-download" href="assets/resume.pdf" download="Muhammad_Aditya_Handrian_Resume.pdf" data-lang-en="Download PDF" data-lang-id="Unduh PDF">Download PDF</a></span></li>
                     </ul>
                 </div>
@@ -596,13 +596,14 @@
             <button type="button" class="lightbox-close" id="lightboxClose" data-lang-en="Close" data-lang-id="Tutup">Close</button>
         </div>
         <div class="lightbox-stage">
-            <button type="button" class="lightbox-nav lightbox-nav--prev" id="lightboxPrev" aria-label="Previous photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+            <button type="button" class="lightbox-nav lightbox-nav--prev" id="lightboxPrev" aria-label="Previous photo" data-aria-id="Foto sebelumnya"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
             <img id="lightboxImg" src="assets/profile.jpg" alt="" width="480" height="600" loading="lazy">
-            <button type="button" class="lightbox-nav lightbox-nav--next" id="lightboxNext" aria-label="Next photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+            <p class="lightbox-error" id="lightboxError" role="status" data-lang-en="This photo could not be loaded. Check your connection, then close and open it again." data-lang-id="Foto ini gagal dimuat. Periksa koneksi Anda, lalu tutup dan buka lagi." hidden>This photo could not be loaded. Check your connection, then close and open it again.</p>
+            <button type="button" class="lightbox-nav lightbox-nav--next" id="lightboxNext" aria-label="Next photo" data-aria-id="Foto berikutnya"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
         </div>
         <p class="lightbox-desc" id="lightboxDesc"></p>
     </div>
 
-    <script src="script.js?v=8.2"></script>
+    <script src="script.js?v=8.3"></script>
 </body>
 </html>

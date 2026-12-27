@@ -254,10 +254,9 @@ document.addEventListener('DOMContentLoaded', () => {
 // ===== Reveal on scroll =====
 function initReveal() {
     if (!('IntersectionObserver' in window)) return;
-    const targets = document.querySelectorAll(
-        '.section-head, .about-grid, .group-title, .entry, .thesis, .project, ' +
-        '.skill-rows > div, .certs, .album, .posts li, .contact-list'
-    );
+    // Only headings and project images move: they mark a new section or a new piece of work.
+    // Records, tables and links stay still so they can be read straight away.
+    const targets = document.querySelectorAll('.section-head, .project-shots');
     targets.forEach(el => el.classList.add('rv'));
 
     const observer = new IntersectionObserver(entries => {
@@ -304,6 +303,13 @@ function initLanguage() {
         document.querySelectorAll('[data-lang-en]').forEach(el => {
             el.innerHTML = el.getAttribute(lang === 'id' ? 'data-lang-id' : 'data-lang-en');
         });
+        // Labels and image descriptions: English sits in the attribute itself, Indonesian in data-*-id
+        [['aria-label', 'data-aria-id', 'data-aria-en'], ['alt', 'data-alt-id', 'data-alt-en']].forEach(([attr, idAttr, enAttr]) => {
+            document.querySelectorAll(`[${idAttr}]`).forEach(el => {
+                if (!el.hasAttribute(enAttr)) el.setAttribute(enAttr, el.getAttribute(attr));
+                el.setAttribute(attr, el.getAttribute(lang === 'id' ? idAttr : enAttr));
+            });
+        });
         buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)));
         document.dispatchEvent(new CustomEvent('langchange'));
     }
@@ -335,7 +341,6 @@ function initHeader() {
 
 // ===== Highlight the nav link for the section in view =====
 function initSectionSpy() {
-    const nav = document.querySelector('.site-nav');
     const links = document.querySelectorAll('.site-nav a');
     const byId = {};
     links.forEach(a => { byId[a.getAttribute('href').slice(1)] = a; });
@@ -345,16 +350,7 @@ function initSectionSpy() {
             if (!entry.isIntersecting) return;
             links.forEach(a => a.classList.remove('is-current'));
             const link = byId[entry.target.id];
-            if (!link) return;
-            link.classList.add('is-current');
-
-            // On narrow screens the nav is a horizontal strip; keep the current link in view.
-            // Only scroll the strip itself — scrollIntoView would also move the page and
-            // interrupt the user's own (smooth or momentum) scroll.
-            if (nav.scrollWidth > nav.clientWidth) {
-                const left = (link.offsetLeft - nav.offsetLeft) - (nav.clientWidth - link.offsetWidth) / 2;
-                nav.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
-            }
+            if (link) link.classList.add('is-current');
         });
     }, { rootMargin: '-45% 0px -50% 0px' });
 
@@ -377,7 +373,6 @@ function renderAlbums() {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'album';
-        btn.dataset.cursor = 'open';
         btn.dataset.album = key;
         btn.dataset.index = '0';
 
@@ -397,7 +392,7 @@ function renderAlbums() {
         title.setAttribute('data-lang-id', album.titleId);
         title.textContent = album.titleEn;
         const count = document.createElement('span');
-        count.className = 'album-count mono';
+        count.className = 'album-count num';
         const n = album.images.length;
         count.setAttribute('data-lang-en', n + (n === 1 ? ' photo' : ' photos'));
         count.setAttribute('data-lang-id', n + ' foto');
@@ -419,7 +414,11 @@ function initLightbox() {
     const prev = document.getElementById('lightboxPrev');
     const next = document.getElementById('lightboxNext');
     const close = document.getElementById('lightboxClose');
+    const error = document.getElementById('lightboxError');
     if (!box || !img) return;
+
+    // Everything behind the open lightbox goes inert, so Tab and screen readers stay inside it
+    const behind = document.querySelectorAll('.skip-link, #siteHeader, #main, .site-footer');
 
     let set = null;
     let index = 0;
@@ -431,7 +430,14 @@ function initLightbox() {
         const item = set.items ? set.items[index] : null;
         const heading = item ? item.title : pick(set, 'title');
         img.classList.add('is-loading');
+        img.hidden = false;
+        error.hidden = true;
         img.onload = () => img.classList.remove('is-loading');
+        img.onerror = () => {
+            img.classList.remove('is-loading');
+            img.hidden = true;
+            error.hidden = false;
+        };
         img.src = src;
         img.alt = heading + ', ' + (index + 1);
         title.textContent = heading;
@@ -460,12 +466,14 @@ function initLightbox() {
         opener = trigger;
         render();
         box.hidden = false;
+        behind.forEach(el => { el.inert = true; });
         document.body.style.overflow = 'hidden';
         close.focus();
     }
 
     function shut() {
         box.hidden = true;
+        behind.forEach(el => { el.inert = false; });
         img.removeAttribute('src');
         document.body.style.overflow = '';
         if (opener) opener.focus();
