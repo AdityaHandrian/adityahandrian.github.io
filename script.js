@@ -4,8 +4,8 @@ const ALBUMS = {
     'socare': {
         titleEn: 'SoCare Community Service',
         titleId: 'Bakti Sosial SoCare',
-        descEn: 'Participating in community service programs to foster social awareness and support.',
-        descId: 'Berpartisipasi dalam program bakti sosial untuk menumbuhkan kepedulian sosial dan memberikan bantuan.',
+        descEn: 'I was Project Officer for SOCARE 2025, BEM ITS’s campus-wide social project.',
+        descId: 'Saya menjadi Project Officer SOCARE 2025, proyek sosial tingkat kampus dari BEM ITS.',
         cover: 'assets/gallery/SOCARE/DSCF9640.JPG',
         images: [
             'assets/gallery/SOCARE/SOCARE 1.jpg',
@@ -42,8 +42,8 @@ const ALBUMS = {
     'its-mengajar': {
         titleEn: 'ITS Mengajar Volunteer',
         titleId: 'Relawan ITS Mengajar',
-        descEn: 'Volunteering to teach and mentor students in local communities to support education.',
-        descId: 'Menjadi relawan untuk mengajar dan membimbing siswa di komunitas lokal guna mendukung pendidikan.',
+        descEn: 'I ran the food division for volunteers teaching in a fishpond village reached only by boat.',
+        descId: 'Saya memimpin divisi konsumsi untuk relawan pengajar di desa tambak yang hanya bisa dicapai dengan perahu.',
         cover: 'assets/gallery/ITS MENGAJAR/DSC00940.JPG',
         images: [
             'assets/gallery/ITS MENGAJAR/DSC00940.JPG',
@@ -71,8 +71,8 @@ const ALBUMS = {
     'hmtc': {
         titleEn: 'HMTC Informatics Association',
         titleId: 'Himpunan Mahasiswa HMTC',
-        descEn: 'Organizing student activities, academic workshops, and student development programs at ITS.',
-        descId: 'Mengorganisir kegiatan mahasiswa, lokakarya akademis, dan program pengembangan di ITS.',
+        descEn: 'I was on the Student Social Development staff from February 2025 to February 2026.',
+        descId: 'Saya menjadi staf Pengembangan Sosial Mahasiswa dari Februari 2025 hingga Februari 2026.',
         cover: 'assets/gallery/HMTC/IMG_4915.JPG',
         images: [
             'assets/gallery/HMTC/IMG_4915.JPG',
@@ -90,8 +90,8 @@ const ALBUMS = {
     'bem-its': {
         titleEn: 'BEM ITS',
         titleId: 'BEM ITS',
-        descEn: 'Active involvement in BEM ITS student organization projects and campus-wide events.',
-        descId: 'Keterlibatan aktif dalam berbagai proyek organisasi mahasiswa BEM ITS dan acara tingkat kampus.',
+        descEn: 'I was on the Social and Community Affairs Ministry staff from March 2025 to April 2026.',
+        descId: 'Saya menjadi staf Kementerian Sosial Masyarakat dari Maret 2025 hingga April 2026.',
         cover: 'assets/gallery/BEM ITS/IMG_0945.JPG',
         images: [
             'assets/gallery/BEM ITS/IMG_0945.JPG',
@@ -105,8 +105,8 @@ const ALBUMS = {
     'mahasiswa-berdampak': {
         titleEn: 'Mahasiswa Berdampak',
         titleId: 'Mahasiswa Berdampak',
-        descEn: 'Participating in youth impact campaigns, social movements, and positive student initiatives.',
-        descId: 'Berpartisipasi dalam kampanye dampak kepemudaan, gerakan sosial, dan inisiatif mahasiswa positif.',
+        descEn: 'I was event staff for PM-BEM Berdampak 2025, run by BEM ITS with the Ministry of Higher Education, Science and Technology.',
+        descId: 'Saya menjadi staf acara PM-BEM Berdampak 2025, program BEM ITS bersama Kemdiktisaintek.',
         cover: 'assets/gallery/Mahasiswa Berdampak/IMG_9810.JPG',
         images: [
             'assets/gallery/Mahasiswa Berdampak/IMG_9810.JPG',
@@ -119,8 +119,8 @@ const ALBUMS = {
     'hmtc-berbakti': {
         titleEn: 'HMTC Berbakti',
         titleId: 'HMTC Berbakti',
-        descEn: "Engaging in community outreach and development initiatives under HMTC's social responsibility programs.",
-        descId: 'Terlibat dalam pengabdian masyarakat dan program tanggung jawab sosial dari HMTC.',
+        descEn: '',
+        descId: '',
         cover: 'assets/gallery/HMTC Berbakti/DSCF9264.JPG',
         images: [
             'assets/gallery/HMTC Berbakti/DSCF9264.JPG',
@@ -142,8 +142,8 @@ const ALBUMS = {
     'dot': {
         titleEn: 'Business Analyst Internship, DOT',
         titleId: 'Magang Business Analyst, DOT',
-        descEn: 'Interning as a Business Analyst at DOT Indonesia, analyzing requirements and designing digital solutions.',
-        descId: 'Magang sebagai Business Analyst di DOT Indonesia, menganalisis kebutuhan dan merancang solusi digital.',
+        descEn: 'I wrote the business requirements and functional specification for a web design editor.',
+        descId: 'Saya menyusun kebutuhan bisnis dan spesifikasi fungsional untuk web editor desain.',
         cover: 'assets/gallery/BUSINESS ANALYST DOT/Business Analyst Intern DOT.jpg',
         images: [
             'assets/gallery/BUSINESS ANALYST DOT/Business Analyst Intern DOT.jpg'
