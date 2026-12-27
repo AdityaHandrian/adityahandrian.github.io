@@ -11,7 +11,7 @@
   --color-paper: var(--near-black); --color-paper-2: var(--elevated);
   --color-ink: var(--white); --color-body: #a6a6a6; --color-muted: #969696; --color-rule: #3d3d3d;
   --color-accent: var(--rosso); --color-accent-2: var(--rosso-active); --color-accent-ink: var(--white); --color-focus: var(--focus-yellow);
-  --color-scrim: rgb(24 24 24 / 0.94); --color-clear: rgb(24 24 24 / 0);
+  --color-scrim: rgb(24 24 24 / 0.94); --color-scrim-soft: rgb(24 24 24 / 0.78); --color-clear: rgb(24 24 24 / 0);
   /* type */
   --font-display: "Inter", -apple-system, system-ui, sans-serif; --font-body: "Inter", -apple-system, system-ui, sans-serif;
   --text-mega: clamp(2.5rem, 5.6vw, 5rem); --text-section: clamp(2.25rem, 3.9vw, 3.5rem); --text-lg: clamp(1.625rem, 2.5vw, 2.25rem);

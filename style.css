@@ -7,7 +7,7 @@
 /* Hallmark · waive 77 · the tools section holds a twelve-row certificate table across seven columns beside six skill rows · the certificate table and the skill rows are the content of this section */
 /* Hallmark · waive 59 · the 48px gap is the facts strip attached to the hero, not a section · the facts belong to the hero photograph */
 /* Hallmark · waive 1 · Inter is the substitute DESIGN-ferrari.md names for its licensed face · the owner asked for that file as the system */
-@import url("./tokens.css");
+@import url("./tokens.css?v=8.4");
 @import url("./base.css");
 
 /* ---------- Controls ---------- */
@@ -54,10 +54,11 @@ a:active { opacity: 0.8; }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; display: grid; align-items: end; height: calc(100svh - var(--header-h)); min-height: 560px; max-height: 1080px; overflow: clip; }
-.hero-photo { position: absolute; inset: 0; }
-/* The photo sits to the right and fades into the canvas, so the name has its own dark space; it runs past the bottom edge to crop at the chest */
-.hero-photo img { position: absolute; top: 0; right: 0; width: 78%; max-width: none; height: 115%; object-fit: cover; object-position: 19% 0; }
-.hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--near-black) 17%, var(--color-clear) 72%), linear-gradient(to right, var(--near-black) 23%, var(--color-scrim) 30%, var(--color-clear) 66%); }
+.hero-photo { position: absolute; inset: 0; overflow: hidden; }
+/* He stands to the right of the name. The strip left of the photo is a blurred copy of the same street, so the picture still fills the whole header */
+.hero-photo img { position: absolute; top: 0; right: 0; width: 82%; max-width: none; height: 125%; object-fit: cover; object-position: 0 0; -webkit-mask-image: linear-gradient(to right, transparent, #000 22%); mask-image: linear-gradient(to right, transparent, #000 22%); }
+.hero-photo::before { content: ""; position: absolute; inset: -4rem; background: url("assets/gallery/ITS MENGAJAR/DSC09462.JPG") 0 0 / 125% auto no-repeat; filter: blur(28px); }
+.hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--near-black) 10%, var(--color-clear) 62%), linear-gradient(to right, var(--color-scrim-soft), var(--color-clear) 62%); }
 .hero-text { position: relative; z-index: var(--z-raised); padding-block: var(--space-xl); }
 .stage-lead { max-width: 34ch; margin-top: var(--space-sm); font-size: var(--text-lead); line-height: 1.45; }
 .stage-actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-md); }
@@ -270,7 +271,8 @@ main { transition: opacity var(--dur-micro) var(--ease-out); }
 }
 @media (max-width: 48rem) {
   .hero { height: auto; min-height: calc(100svh - var(--header-h)); max-height: none; }
-  .hero-photo img { width: 100%; height: 90%; object-position: 45% 0; }
+  .hero-photo img { width: 100%; height: 90%; object-position: 45% 0; -webkit-mask-image: none; mask-image: none; }
+  .hero-photo::before { display: none; }
   .hero-photo::after { background: linear-gradient(to top, var(--near-black) 34%, var(--color-clear) 70%); }
   .hero-text { padding-block: 0 var(--space-md); }
   .stage-lead { font-size: var(--text-title); margin-top: var(--space-xs); }
